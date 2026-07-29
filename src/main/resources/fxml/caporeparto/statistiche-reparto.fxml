@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Use Case: Visualizzare statistiche ore reparto
+    Controller: it.unipmn.hrp.controller.caporeparto.StatisticheRepartoController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.caporeparto.StatisticheRepartoController"
+      spacing="14" stylesheets="@../../css/style.css"
+      styleClass="page-container">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Statistiche Reparto" styleClass="section-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Dal:"/>
+        <DatePicker fx:id="dataInizioPicker"/>
+        <Label text="Al:"/>
+        <DatePicker fx:id="dataFinePicker"/>
+        <HBox HBox.hgrow="ALWAYS"/>
+        <Button text="Calcola" onAction="#handleCalcola" styleClass="primary-button"/>
+    </HBox>
+
+    <Label text="Ore lavorate per operatore" styleClass="subsection-title"/>
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <VBox HBox.hgrow="ALWAYS" spacing="8">
+            <TableView fx:id="oreTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colOperatore" text="Operatore"     prefWidth="250"/>
+                    <TableColumn fx:id="colOre"       text="Ore totali"    prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+        <VBox spacing="10" prefWidth="360" styleClass="info-panel">
+            <Label text="Copertura ore periodo" styleClass="section-subtitle"/>
+            <PieChart fx:id="coperturaChart" prefHeight="260" labelsVisible="true" legendVisible="true"/>
+            <GridPane hgap="6" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                    <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                </columnConstraints>
+                <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Target" styleClass="stat-card-header"/>
+                    <Label fx:id="labelTargetVal" text="—" styleClass="stat-card-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Coperte" styleClass="stat-card-header"/>
+                    <Label fx:id="labelCoperteVal" text="—" styleClass="stat-card-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Scoperte" styleClass="stat-card-header"/>
+                    <Label fx:id="labelScopertVal" text="—" styleClass="stat-card-value"/>
+                </VBox>
+                <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="Copertura" styleClass="stat-card-header"/>
+                    <Label fx:id="labelCoperturaPct" text="—" styleClass="stat-card-value"/>
+                </VBox>
+            </GridPane>
+            <Label fx:id="coperturaDettaglioLabel" visible="false" managed="false"/>
+        </VBox>
+    </HBox>
+
+    <Label text="Distribuzione per tipo turno" styleClass="subsection-title"/>
+    <GridPane hgap="6" vgap="0">
+        <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+        </columnConstraints>
+        <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="Mattino" styleClass="stat-card-header"/>
+            <Label fx:id="labelMattino" text="—" styleClass="stat-card-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="Pomeriggio" styleClass="stat-card-header"/>
+            <Label fx:id="labelPomeriggio" text="—" styleClass="stat-card-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <Label text="Notte" styleClass="stat-card-header"/>
+            <Label fx:id="labelNotte" text="—" styleClass="stat-card-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="3" GridPane.rowIndex="0">
+            <Label text="Riposo" styleClass="stat-card-header"/>
+            <Label fx:id="labelRiposo" text="—" styleClass="stat-card-value"/>
+        </VBox>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Esporta CSV" onAction="#handleEsportaCSV"/>
+        <Button text="Esporta PDF" onAction="#handleEsportaPDF" styleClass="primary-button"/>
+    </HBox>
+</VBox>

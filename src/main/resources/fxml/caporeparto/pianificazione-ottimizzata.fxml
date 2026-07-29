@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Pianificazione Ottimizzata - motore automatico con vincoli (Capo Reparto).
+    Controller: it.unipmn.hrp.controller.caporeparto.PianificazioneOttimizzataController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.caporeparto.PianificazioneOttimizzataController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Pianificazione Turni Ottimizzata" styleClass="section-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Dal:"/>
+        <DatePicker fx:id="dalPicker"/>
+        <Label text="Al:"/>
+        <DatePicker fx:id="alPicker"/>
+        <Button text="Genera Piano" onAction="#handleGeneraPiano" styleClass="primary-button"/>
+        <Button text="Conferma Tutto" onAction="#handleConfermaTutto"/>
+        <Button text="Verifica Conformità CCNL" onAction="#handleVerificaCopertura" styleClass="primary-button"/>
+    </HBox>
+
+    <Label fx:id="infoLabel" styleClass="info-label"/>
+
+    <TableView fx:id="propsteTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colData"       text="Data"        prefWidth="110"/>
+            <TableColumn fx:id="colTipo"       text="Turno"       prefWidth="100"/>
+            <TableColumn fx:id="colOperatore"  text="Operatore"   prefWidth="200"/>
+            <TableColumn fx:id="colReparto"    text="Reparto"     prefWidth="150"/>
+            <TableColumn fx:id="colPunteggio"  text="Punteggio"   prefWidth="90"/>
+            <TableColumn fx:id="colMotivazione" text="Motivazione" prefWidth="250"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Esporta CSV" onAction="#handleEsportaCSV" styleClass="primary-button"/>
+        <Button text="Esporta PDF" onAction="#handleEsportaPDF" styleClass="primary-button"/>
+    </HBox>
+
+    <Label text="Risultato verifica conformità CCNL:" styleClass="section-subtitle"/>
+    <TextArea fx:id="violazioniArea" editable="false" wrapText="true" prefRowCount="6"
+              promptText="Premi 'Verifica Conformità CCNL' per analizzare il piano…"/>
+</VBox>

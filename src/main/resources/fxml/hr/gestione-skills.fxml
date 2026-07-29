@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Gestione Skills / Qualificazioni (solo HR).
+    Controller: it.unipmn.hrp.controller.hr.GestioneSkillsController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.hr.GestioneSkillsController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Gestione Skill / Qualificazioni" styleClass="section-title"/>
+
+    <!-- Catalogo skill -->
+    <Label text="Catalogo Skill" styleClass="subsection-title"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="nomeSkillField"  promptText="Nome skill"  prefWidth="180"/>
+        <ComboBox  fx:id="tipoSkillCombo"  promptText="Tipo"        prefWidth="150"/>
+        <TextField fx:id="descSkillField"  promptText="Descrizione" prefWidth="200"/>
+        <Button text="Aggiungi Skill"  onAction="#handleAggiungiSkill"  styleClass="primary-button"/>
+        <Button text="Elimina Skill"   onAction="#handleEliminaSkill"   styleClass="danger-button"/>
+    </HBox>
+
+    <TableView fx:id="skillsTable" VBox.vgrow="ALWAYS" maxHeight="220">
+        <columns>
+            <TableColumn fx:id="colSkillId"   text="ID"          prefWidth="50"/>
+            <TableColumn fx:id="colSkillNome" text="Nome"        prefWidth="200"/>
+            <TableColumn fx:id="colSkillTipo" text="Tipo"        prefWidth="150"/>
+            <TableColumn fx:id="colSkillDesc" text="Descrizione" prefWidth="280"/>
+        </columns>
+    </TableView>
+
+    <Separator/>
+
+    <!-- Assegnazione skill ad operatore -->
+    <Label text="Assegna Skill ad Operatore" styleClass="subsection-title"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <ComboBox fx:id="operatoreCombo"   promptText="Operatore"        prefWidth="200"/>
+        <DatePicker fx:id="dataAcqPicker"  promptText="Data acquisizione" prefWidth="150"/>
+        <DatePicker fx:id="dataScadPicker" promptText="Data scadenza"     prefWidth="150"/>
+        <Button text="Assegna"  onAction="#handleAssegna"  styleClass="primary-button"/>
+        <Button text="Rimuovi"  onAction="#handleRimuovi"  styleClass="danger-button"/>
+    </HBox>
+
+    <TableView fx:id="opSkillsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colOpSkillNome"  text="Skill"            prefWidth="200"/>
+            <TableColumn fx:id="colOpAcq"        text="Data Acquisizione" prefWidth="130"/>
+            <TableColumn fx:id="colOpScad"       text="Scadenza"          prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>

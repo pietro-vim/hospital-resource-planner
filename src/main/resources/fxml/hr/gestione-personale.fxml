@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Use Cases: Registrare / Modificare / Eliminare operatore sanitario
+    Controller: it.unipmn.hrp.controller.hr.GestionePersonaleController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.hr.GestionePersonaleController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Gestione Personale" styleClass="section-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Cerca per nome o matricola..." HBox.hgrow="ALWAYS"/>
+        <Button text="Cerca" onAction="#handleCerca"/>
+        <Button text="Nuovo Operatore" onAction="#handleNuovo" styleClass="primary-button"/>
+        <Button text="Apri Account Utente" onAction="#handleApriAccount"/>
+    </HBox>
+
+    <TableView fx:id="operatoriTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colMatricola"  text="Matricola"  prefWidth="100"/>
+            <TableColumn fx:id="colNome"       text="Nome"       prefWidth="130"/>
+            <TableColumn fx:id="colCognome"    text="Cognome"    prefWidth="130"/>
+            <TableColumn fx:id="colCF"         text="Cod. Fiscale" prefWidth="160"/>
+            <TableColumn fx:id="colReparto"    text="Reparto"    prefWidth="130"/>
+            <TableColumn fx:id="colContratto"  text="Contratto"  prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Modifica selezionato" onAction="#handleModifica"/>
+        <Button text="Elimina selezionato"  onAction="#handleElimina" styleClass="danger-button"/>
+    </HBox>
+</VBox>

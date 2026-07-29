@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Use Case: Monitoraggio scadenze certificazioni e contratti
+    Controller: it.unipmn.hrp.controller.hr.MonitoraggioScadenzeController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.hr.MonitoraggioScadenzeController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Monitoraggio Scadenze" styleClass="section-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Preavviso (giorni):"/>
+        <Spinner fx:id="giorniSpinner" min="1" max="365" initialValue="60" editable="true" prefWidth="80"/>
+        <Button text="Aggiorna" onAction="#handleAggiorna" styleClass="primary-button"/>
+    </HBox>
+
+    <!-- ── Certificazioni ─────────────────────────────────────────────── -->
+    <Label text="Certificazioni in scadenza" styleClass="subsection-title"/>
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="Reparto:"/>
+        <ComboBox fx:id="certRepartoCombo" prefWidth="150"/>
+        <Label text="Operatore:"/>
+        <ComboBox fx:id="certOperatoreCombo" prefWidth="180"/>
+        <Label text="Tipo:"/>
+        <ComboBox fx:id="certTipoCombo" prefWidth="130"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Esporta CSV" onAction="#handleEsportaCertCSV"/>
+        <Button text="Esporta PDF" onAction="#handleEsportaCertPDF"/>
+    </HBox>
+    <TableView fx:id="certificazioniTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCertOperatore" text="Operatore"  prefWidth="200"/>
+            <TableColumn fx:id="colCertTipo"      text="Tipo"       prefWidth="150"/>
+            <TableColumn fx:id="colCertScadenza"  text="Scade il"   prefWidth="120"/>
+            <TableColumn fx:id="colCertEnte"      text="Ente"       prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <!-- ── Contratti ──────────────────────────────────────────────────── -->
+    <Label text="Contratti in scadenza" styleClass="subsection-title"/>
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="Reparto:"/>
+        <ComboBox fx:id="contrRepartoCombo" prefWidth="150"/>
+        <Label text="Operatore:"/>
+        <ComboBox fx:id="contrOperatoreCombo" prefWidth="180"/>
+        <Label text="Tipo:"/>
+        <ComboBox fx:id="contrTipoCombo" prefWidth="130"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Esporta CSV" onAction="#handleEsportaContrCSV"/>
+        <Button text="Esporta PDF" onAction="#handleEsportaContrPDF"/>
+    </HBox>
+    <TableView fx:id="contrattiTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colContrOperatore" text="Operatore"  prefWidth="200"/>
+            <TableColumn fx:id="colContrTipo"      text="Tipo"       prefWidth="150"/>
+            <TableColumn fx:id="colContrFine"      text="Scade il"   prefWidth="120"/>
+            <TableColumn fx:id="colContrOre"       text="Ore/sett."  prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.caporeparto.RichiestePermessiController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Richiesta Permesso" styleClass="section-title"/>
+
+    <GridPane hgap="10" vgap="8">
+        <Label text="Data:"          GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <DatePicker fx:id="dataPicker" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Tipo permesso:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="tipoPermessoCombo" promptText="Seleziona tipo"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="220"/>
+
+        <Label text="Ore:"           GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Spinner fx:id="oreSpinner"
+                 GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="100" editable="true"/>
+
+        <Label text="Note:"          GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <TextArea fx:id="noteArea" prefRowCount="3" prefWidth="300"
+                  GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Button text="Invia richiesta" onAction="#handleInvia" styleClass="primary-button"
+                GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <Label text="Storico richieste" styleClass="subsection-title"/>
+    <TableView fx:id="storicoTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colData"        text="Data"          prefWidth="120"/>
+            <TableColumn fx:id="colTipo"        text="Tipo"          prefWidth="160"/>
+            <TableColumn fx:id="colOre"         text="Ore"           prefWidth="80"/>
+            <TableColumn fx:id="colDescrizione" text="Descrizione"    prefWidth="220"/>
+            <TableColumn fx:id="colStato"       text="Stato"         prefWidth="120"/>
+        </columns>
+    </TableView>
+</VBox>

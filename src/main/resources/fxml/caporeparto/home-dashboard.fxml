@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    Home Dashboard per Capo Reparto
+    Mostra statistiche del reparto, operatori e turni.
+    Controller: it.unipmn.hrp.controller.CapoRepartoHomeDashboardController
+-->
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="it.unipmn.hrp.controller.CapoRepartoHomeDashboardController"
+            stylesheets="@../../css/dashboard.css">
+
+    <!-- ===== AREA CONTENUTO SCROLLABILE ===== -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-fit-to-width: true">
+            <VBox styleClass="dashboard-container" spacing="20">
+                <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+                <!-- ===== SEZIONE 1: INFO REPARTO ===== -->
+                <VBox styleClass="dashboard-section">
+                    <Label text="Il mio Reparto" styleClass="section-title"/>
+                    <HBox styleClass="profile-card" spacing="20">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <Label fx:id="repartoNomeLabel" styleClass="profile-name"/>
+                            <Label fx:id="repartoCodiceLabel" styleClass="profile-info"/>
+                            <Label fx:id="repartoDescrizioneLabel" styleClass="profile-info"/>
+                        </VBox>
+                        <VBox spacing="10" alignment="TOP_RIGHT">
+                            <Label text="Operatori Assegnati" styleClass="profile-label"/>
+                            <Label fx:id="numOperatoriLabel" styleClass="profile-value"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- ===== SEZIONE 2: STATISTICHE PERSONALE ===== -->
+                <VBox styleClass="dashboard-section">
+                    <Label text="Statistiche Personale" styleClass="section-title"/>
+                    <GridPane hgap="20" vgap="20">
+                        <columnConstraints>
+                            <javafx.scene.layout.ColumnConstraints percentWidth="25.0"/>
+                            <javafx.scene.layout.ColumnConstraints percentWidth="25.0"/>
+                            <javafx.scene.layout.ColumnConstraints percentWidth="25.0"/>
+                            <javafx.scene.layout.ColumnConstraints percentWidth="25.0"/>
+                        </columnConstraints>
+
+                        <!-- Card 1: Turni Assegnati -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Turni Assegnati" styleClass="stat-title"/>
+                            <Label fx:id="turniAssegnatiLabel" text="0" styleClass="stat-value"/>
+                            <Label text="questo mese" styleClass="stat-percent"/>
+                        </VBox>
+
+                        <!-- Card 2: Turni Confermati -->
+                        <VBox styleClass="stat-card" style="-fx-border-color: #7ec3ff; -fx-border-width: 2;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Turni Confermati" styleClass="stat-title"/>
+                            <Label fx:id="turniConfermatiLabel" text="0" styleClass="stat-value"/>
+                            <Label fx:id="turniConfermatiPercentLabel" text="0%" styleClass="stat-percent"/>
+                        </VBox>
+
+                        <!-- Card 3: Richieste In Sospeso -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Label text="Richieste in Sospeso" styleClass="stat-title"/>
+                            <Label fx:id="richiesteSospesesLabel" text="0" styleClass="stat-value"/>
+                        </VBox>
+
+                        <!-- Card 4: Cobertura Mese -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                            <Label text="Copertura Mese" styleClass="stat-title"/>
+                            <Label fx:id="coberturaMeseLabel" text="0%" styleClass="stat-value"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <!-- ===== SEZIONE 3: GRAFICO STATISTICHE TURNI ===== -->
+                <VBox styleClass="dashboard-section" spacing="15">
+                    <Label text="Stato Turni Reparto" styleClass="section-title"/>
+                    <HBox spacing="20">
+                        <BarChart fx:id="turniStatisticheChart" minHeight="300" HBox.hgrow="ALWAYS">
+                            <xAxis><CategoryAxis /></xAxis>
+                            <yAxis><NumberAxis label="Turni" /></yAxis>
+                        </BarChart>
+                    </HBox>
+                </VBox>
+
+                <!-- ===== SEZIONE 4: TURNI PROSSIMI ===== -->
+                <VBox styleClass="dashboard-section">
+                    <Label text="Turni Prossimi (7 giorni)" styleClass="section-title"/>
+                    <VBox fx:id="turniProssimimiContainer" styleClass="turni-list">
+                        <Label text="Caricamento turni..." styleClass="turni-loading"/>
+                    </VBox>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

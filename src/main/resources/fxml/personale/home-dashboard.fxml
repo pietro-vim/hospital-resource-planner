@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    Home Dashboard personalizzata per ciascun operatore post-login.
+    Mostra dati personali, statistiche di lavoro, ferie e grafici.
+    Controller: it.unipmn.hrp.controller.HomeDashboardController
+-->
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="it.unipmn.hrp.controller.HomeDashboardController"
+            stylesheets="@../../css/dashboard.css">
+
+    <!-- ===== AREA CONTENUTO SCROLLABILE ===== -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-fit-to-width: true">
+            <VBox styleClass="dashboard-container" spacing="25">
+                <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+                <!-- ===== SEZIONE 1: PROFILO E DATI PERSONALI ===== -->
+                <VBox styleClass="dashboard-section">
+                    <Label text="Il mio Profilo" styleClass="section-title"/>
+                    <HBox styleClass="profile-card" spacing="20">
+                        <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <Label fx:id="nomeLabel" styleClass="profile-name"/>
+                            <Label fx:id="repartoLabel" styleClass="profile-info"/>
+                            <Label fx:id="ruoloLabel" styleClass="profile-info"/>
+                            <Label fx:id="emailLabel" styleClass="profile-info"/>
+                        </VBox>
+                        <VBox spacing="10" alignment="TOP_RIGHT">
+                            <Label text="ID Operatore" styleClass="profile-label"/>
+                            <Label fx:id="idLabel" styleClass="profile-value"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- ===== SEZIONE 2: ORE LAVORATE - GRAFICO ===== -->
+                <VBox styleClass="dashboard-section" spacing="15">
+                    <Label text="Ore Lavorate questo Mese" styleClass="section-title"/>
+                    <HBox spacing="20">
+                        <BarChart fx:id="oreLavorateChart" minHeight="300" HBox.hgrow="ALWAYS">
+                            <xAxis><CategoryAxis /></xAxis>
+                            <yAxis><NumberAxis label="Ore" /></yAxis>
+                        </BarChart>
+                        <VBox spacing="10" minWidth="250">
+                            <Label text="Riepilogo Ore" styleClass="stat-title" style="-fx-font-size: 14;"/>
+                            <VBox spacing="8">
+                                <HBox spacing="10">
+                                    <Label text="Ore Lavorate:" styleClass="profile-label"/>
+                                    <Label fx:id="oreLavorateValueLabel" text="0" styleClass="stat-value"/>
+                                </HBox>
+                                <HBox spacing="10">
+                                    <Label text="Ore Ancora da Fare:" styleClass="profile-label"/>
+                                    <Label fx:id="oreAncoraDaFareValueLabel" text="0" styleClass="stat-value"/>
+                                </HBox>
+                                <HBox spacing="10">
+                                    <Label text="Ore Permesso:" styleClass="profile-label"/>
+                                    <Label fx:id="orePermessoValueLabel" text="0" styleClass="stat-value"/>
+                                </HBox>
+                                <HBox spacing="10">
+                                    <Label text="Ore Riposo:" styleClass="profile-label"/>
+                                    <Label fx:id="oreRiposoValueLabel" text="0" styleClass="stat-value"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- ===== SEZIONE 3: FERIE E PERMESSI - GRAFICO ===== -->
+                <VBox styleClass="dashboard-section" spacing="15">
+                    <Label text="Ferie e Permessi Disponibili" styleClass="section-title"/>
+                    <HBox spacing="20">
+                        <BarChart fx:id="feriePermessiChart" minHeight="300" HBox.hgrow="ALWAYS">
+                            <xAxis><CategoryAxis /></xAxis>
+                            <yAxis><NumberAxis label="Giorni" /></yAxis>
+                        </BarChart>
+                        <VBox spacing="10" minWidth="250">
+                            <Label text="Riepilogo Ferie/Permessi" styleClass="stat-title" style="-fx-font-size: 14;"/>
+                            <VBox spacing="8">
+                                <HBox spacing="10">
+                                    <Label text="Ferie Disponibili:" styleClass="profile-label"/>
+                                    <Label fx:id="ferieDisponibiliValueLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #4CAF50;"/>
+                                </HBox>
+                                <HBox spacing="10">
+                                    <Label text="Ferie Prese:" styleClass="profile-label"/>
+                                    <Label fx:id="feriePreseValueLabel" text="0" styleClass="stat-value"/>
+                                </HBox>
+                                <HBox spacing="10">
+                                    <Label text="Permessi Disponibili:" styleClass="profile-label"/>
+                                    <Label fx:id="permessiDisponibiliValueLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #2196F3;"/>
+                                </HBox>
+                                <HBox spacing="10">
+                                    <Label text="Permessi Usati:" styleClass="profile-label"/>
+                                    <Label fx:id="permessiUsatiValueLabel" text="0" styleClass="stat-value"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- ===== SEZIONE 4: TURNI PROSSIMI ===== -->
+                <VBox styleClass="dashboard-section">
+                    <Label text="Turni Prossimi (7 giorni)" styleClass="section-title"/>
+                    <VBox fx:id="turniProssimimiContainer" styleClass="turni-list">
+                        <Label text="Caricamento turni..." styleClass="turni-loading"/>
+                    </VBox>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

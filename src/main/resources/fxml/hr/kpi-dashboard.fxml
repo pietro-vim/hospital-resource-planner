@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    KPI Dashboard - Reportistica per copertura, ore, assenze, turnover (solo HR).
+    Controller: it.unipmn.hrp.controller.hr.KpiDashboardController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.hr.KpiDashboardController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Reportistica KPI" styleClass="section-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Dal:"/>
+        <DatePicker fx:id="dalPicker"/>
+        <Label text="Al:"/>
+        <DatePicker fx:id="alPicker"/>
+        <Button text="Genera KPI" onAction="#handleGeneraKpi" styleClass="primary-button"/>
+    </HBox>
+
+    <TableView fx:id="kpiTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colReparto"    text="Reparto"       prefWidth="160"/>
+            <TableColumn fx:id="colTurniPian"  text="Turni Pianif." prefWidth="110"/>
+            <TableColumn fx:id="colTurniScop"  text="Turni Scoperti" prefWidth="120"/>
+            <TableColumn fx:id="colCopertura"  text="Copertura %"   prefWidth="100"/>
+            <TableColumn fx:id="colOreOrd"     text="Ore Ordinarie" prefWidth="110"/>
+            <TableColumn fx:id="colOreStr"     text="Ore Straord."  prefWidth="110"/>
+            <TableColumn fx:id="colAssenze"    text="Totale Assenze" prefWidth="120"/>
+            <TableColumn fx:id="colTurnover"   text="Turnover %"    prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="riepilogoLabel" styleClass="info-label"/>
+    </HBox>
+    <HBox spacing="10">
+        <Button text="Esporta CSV" onAction="#handleEsportaCSV" styleClass="primary-button"/>
+        <Button text="Esporta PDF" onAction="#handleEsportaPDF" styleClass="primary-button"/>
+    </HBox>
+</VBox>

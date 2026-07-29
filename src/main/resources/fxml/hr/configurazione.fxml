@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Configurazione sistema e gestione backup (solo HR).
+    Controller: it.unipmn.hrp.controller.hr.ConfigurazioneController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.hr.ConfigurazioneController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Configurazione e Backup" styleClass="section-title"/>
+
+    <!-- Backup -->
+    <Label text="Backup Database" styleClass="subsection-title"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Esegui Backup"         onAction="#handleEseguiBackup"   styleClass="primary-button"/>
+        <Button text="Ripristina Selezionato" onAction="#handleRipristina"     styleClass="danger-button"/>
+        <Button text="Aggiorna Lista"         onAction="#handleAggiornaBk"/>
+    </HBox>
+
+    <TableView fx:id="backupTable" maxHeight="160" VBox.vgrow="NEVER">
+        <columns>
+            <TableColumn fx:id="colBkFile" text="File Backup"  prefWidth="300"/>
+            <TableColumn fx:id="colBkData" text="Data"         prefWidth="180"/>
+            <TableColumn fx:id="colBkDim"  text="Dimensione"   prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="backupStatusLabel" styleClass="info-label"/>
+
+    <Separator/>
+
+    <!-- Configurazione applicazione -->
+    <Label text="Parametri di Configurazione" styleClass="subsection-title"/>
+    <HBox spacing="10">
+        <Button text="Aggiorna Config" onAction="#handleAggiornaConfig"/>
+        <Button text="Salva Modifica"  onAction="#handleSalvaConfig" styleClass="primary-button"/>
+    </HBox>
+
+    <TableView fx:id="configTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCfgChiave"   text="Chiave"     prefWidth="250" editable="false"/>
+            <TableColumn fx:id="colCfgValore"   text="Valore"     prefWidth="250"/>
+            <TableColumn fx:id="colCfgDescrizione" text="Descrizione" prefWidth="250"/>
+        </columns>
+    </TableView>
+</VBox>

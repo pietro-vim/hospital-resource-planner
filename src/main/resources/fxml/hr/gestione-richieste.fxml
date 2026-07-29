@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.hr.GestioneRichiesteHRController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Gestione Richieste — Tutti i Reparti" styleClass="section-title"/>
+
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Aggiorna lista" onAction="#handleAggiorna"/>
+            <Label text="Filtra:" />
+            <ComboBox fx:id="filtroTipoCombo" promptText="Tutti i tipi" prefWidth="140"/>
+            <Label text="Reparto:" />
+            <ComboBox fx:id="filtroRepartoCombo" promptText="Tutti i reparti" prefWidth="160"/>
+        </HBox>
+        <TableView fx:id="richiesteTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId"          text="ID"          prefWidth="50"/>
+                <TableColumn fx:id="colRichiedente"  text="Richiedente" prefWidth="180"/>
+                <TableColumn fx:id="colTipo"         text="Tipo"        prefWidth="90"/>
+                <TableColumn fx:id="colPeriodo"      text="Periodo"     prefWidth="200"/>
+                <TableColumn fx:id="colDescrizione"  text="Descrizione" prefWidth="220"/>
+                <TableColumn fx:id="colMotivazione"  text="Motivo esito" prefWidth="220"/>
+                <TableColumn fx:id="colStato"        text="Stato"       prefWidth="100"/>
+            </columns>
+        </TableView>
+
+        <Label text="Richieste Capi Reparto da gestire" styleClass="section-subtitle"/>
+        <TableView fx:id="capiTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colIdCapi"          text="ID"          prefWidth="50"/>
+                <TableColumn fx:id="colRichiedenteCapi"  text="Richiedente" prefWidth="180"/>
+                <TableColumn fx:id="colTipoCapi"         text="Tipo"        prefWidth="90"/>
+                <TableColumn fx:id="colPeriodoCapi"      text="Periodo"     prefWidth="200"/>
+                <TableColumn fx:id="colDescrizioneCapi"  text="Descrizione" prefWidth="220"/>
+                <TableColumn fx:id="colMotivazioneCapi"  text="Motivo esito" prefWidth="220"/>
+                <TableColumn fx:id="colStatoCapi"        text="Stato"       prefWidth="100"/>
+            </columns>
+        </TableView>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Approva"  onAction="#handleApprovaCapi"  styleClass="primary-button"/>
+            <Button text="Rifiuta"  onAction="#handleRifiutaCapi"  styleClass="danger-button"/>
+            <TextField fx:id="motivazioneField" promptText="Motivazione rifiuto (obbligatoria)..." HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </VBox>
+</VBox>

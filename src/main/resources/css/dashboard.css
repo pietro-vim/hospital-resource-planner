@@ -1,0 +1,501 @@
+/* ===== DASHBOARD CSS - MODERN CLEAN THEME ===== */
+/* Refined modern design with readable cards and balanced contrast */
+
+/* ===== ROOT & BASE ===== */
+.root {
+  -fx-font-family: "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
+  -fx-font-size: 14;
+  -fx-font-smoothing-type: lcd;
+  -fx-base: #151f2d;
+}
+
+.dashboard-container {
+  -fx-background-color: linear-gradient(to bottom, #111a27, #162233);
+  -fx-padding: 25;
+}
+
+.scroll-pane {
+  -fx-background-color: linear-gradient(to bottom, #111a27, #162233);
+  -fx-padding: 0;
+}
+
+.scroll-pane .viewport {
+  -fx-background-color: linear-gradient(to bottom, #111a27, #162233);
+}
+
+.scroll-pane:focused {
+  -fx-border-color: #4ea4ff;
+}
+
+.scroll-bar:vertical .thumb {
+  -fx-background-color: #3d5f84;
+  -fx-background-radius: 5;
+}
+
+.scroll-bar:vertical .thumb:hover {
+  -fx-background-color: #4e78a6;
+}
+
+.scroll-bar:vertical {
+  -fx-background-color: #162233;
+}
+
+/* ===== SEZIONI ===== */
+.dashboard-section {
+  -fx-spacing: 20;
+  -fx-padding: 20;
+}
+
+.section-title {
+  -fx-font-size: 21;
+  -fx-font-weight: bold;
+  -fx-text-fill: #eaf4ff;
+  -fx-padding: 0 0 15 0;
+}
+
+/* ===== PROFILO CARD - Stile Ultra Moderno ===== */
+.profile-card {
+  -fx-background-color: rgba(35, 52, 74, 0.9);
+  -fx-border-color: rgba(123, 174, 228, 0.35);
+  -fx-border-width: 1;
+  -fx-border-radius: 15;
+  -fx-background-radius: 15;
+  -fx-padding: 20;
+  -fx-spacing: 10;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.22), 18, 0, 0, 4);
+}
+
+.profile-card:hover {
+  -fx-background-color: rgba(43, 64, 90, 0.92);
+  -fx-border-color: rgba(132, 194, 255, 0.5);
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 22, 0, 0, 5);
+}
+
+.profile-name {
+  -fx-font-size: 22;
+  -fx-font-weight: bold;
+  -fx-text-fill: #f8fbff;
+}
+
+.profile-info {
+  -fx-font-size: 13;
+  -fx-text-fill: #c7d3e2;
+}
+
+.profile-label {
+  -fx-text-fill: #9fb0c4;
+  -fx-font-size: 12;
+}
+
+.profile-value {
+  -fx-text-fill: #7ec3ff;
+  -fx-font-weight: bold;
+  -fx-font-size: 28;
+}
+
+/* ===== STAT CARDS - Ultra Moderni ===== */
+.stat-card {
+  -fx-background-color: rgba(35, 52, 74, 0.9);
+  -fx-border-color: rgba(123, 174, 228, 0.25);
+  -fx-border-width: 1;
+  -fx-border-radius: 12;
+  -fx-background-radius: 12;
+  -fx-padding: 20;
+  -fx-spacing: 15;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 16, 0, 0, 3);
+}
+
+.stat-card:hover {
+  -fx-background-color: rgba(43, 64, 90, 0.92);
+  -fx-border-color: rgba(132, 194, 255, 0.4);
+  -fx-border-width: 1;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 20, 0, 0, 4);
+}
+
+.stat-card-highlight {
+  -fx-border-color: #7ec3ff;
+  -fx-border-width: 2;
+}
+
+.stat-card-green {
+  -fx-border-top-color: #00ff88;
+  -fx-border-top-width: 3;
+}
+
+.stat-card-red {
+  -fx-border-top-color: #ff3366;
+  -fx-border-top-width: 3;
+}
+
+.stat-card-orange {
+  -fx-border-top-color: #ffaa00;
+  -fx-border-top-width: 3;
+}
+
+.stat-card-teal {
+  -fx-border-top-color: #00d4d4;
+  -fx-border-top-width: 3;
+}
+
+.stat-card-yellow {
+  -fx-border-top-color: #ffdd00;
+  -fx-border-top-width: 3;
+}
+
+.stat-value-red {
+  -fx-text-fill: #ff3366;
+}
+
+.stat-value-orange {
+  -fx-text-fill: #ffaa00;
+}
+
+.stat-value-teal {
+  -fx-text-fill: #00d4d4;
+}
+
+.stat-value-yellow {
+  -fx-text-fill: #ffdd00;
+}
+
+/* ===== GRAFICI - Ultra Moderno & Interattivo ===== */
+.chart {
+  -fx-background-color: rgba(35, 52, 74, 0.9);
+  -fx-border-color: rgba(123, 174, 228, 0.25);
+  -fx-border-width: 1;
+  -fx-border-radius: 12;
+  -fx-background-radius: 12;
+  -fx-padding: 20;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 16, 0, 0, 3);
+}
+
+.pie-chart {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+  -fx-padding: 20;
+}
+
+.bar-chart {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+}
+
+.chart-title {
+  -fx-font-size: 14;
+  -fx-font-weight: bold;
+  -fx-text-fill: #e6f1ff;
+  -fx-padding: 0 0 15 0;
+}
+
+.chart-legend {
+  -fx-text-fill: #c7d3e2;
+  -fx-font-size: 11;
+}
+
+.chart-legend-item {
+  -fx-text-fill: #c7d3e2;
+}
+
+.chart-pie-label {
+  -fx-fill: #eaf3ff;
+  -fx-font-weight: bold;
+}
+
+.chart-legend {
+  -fx-background-color: rgba(21, 37, 56, 0.88);
+  -fx-padding: 6 10 6 10;
+  -fx-background-radius: 8;
+}
+
+.chart-legend-item {
+  -fx-text-fill: #edf5ff;
+}
+
+.stat-title {
+  -fx-font-size: 13;
+  -fx-font-weight: bold;
+  -fx-text-fill: #c9def5;
+}
+
+.stat-value {
+  -fx-font-size: 34;
+  -fx-font-weight: bold;
+  -fx-text-fill: #ffffff;
+}
+
+.stat-percent {
+  -fx-font-size: 13;
+  -fx-text-fill: #b6cae0;
+}
+
+.chart-plot-background {
+  -fx-background-color: rgba(18, 30, 46, 0.5);
+}
+
+.axis {
+  -fx-border-color: rgba(123, 174, 228, 0.35);
+  -fx-tick-mark-visible: true;
+}
+
+.axis-label {
+  -fx-text-fill: #9fb0c4;
+  -fx-font-size: 11;
+}
+
+/* ===== PIE CHART SEGMENTS - Colori Moderni ===== */
+.data0 {
+  -fx-pie-color: #4ea4ff;
+}
+
+.data1 {
+  -fx-pie-color: #58d1c9;
+}
+
+.data2 {
+  -fx-pie-color: #7ad66f;
+}
+
+.data3 {
+  -fx-pie-color: #f7b955;
+}
+
+.data4 {
+  -fx-pie-color: #f47f87;
+}
+
+.data5 {
+  -fx-pie-color: #b993ff;
+}
+
+.data6 {
+  -fx-pie-color: #5f8cff;
+}
+
+.data7 {
+  -fx-pie-color: #75d9ff;
+}
+
+/* ===== BAR CHART COLORS ===== */
+.default-color0.bar {
+  -fx-bar-fill: #4ea4ff;
+}
+
+.default-color1.bar {
+  -fx-bar-fill: #58d1c9;
+}
+
+.default-color2.bar {
+  -fx-bar-fill: #7ad66f;
+}
+
+.default-color3.bar {
+  -fx-bar-fill: #f7b955;
+}
+
+/* ===== TURNI LIST ===== */
+.turni-list {
+  -fx-background-color: transparent;
+  -fx-padding: 0;
+  -fx-spacing: 10;
+}
+
+.turno-item {
+  -fx-background-color: rgba(35, 52, 74, 0.9);
+  -fx-border-color: rgba(123, 174, 228, 0.25);
+  -fx-border-width: 1;
+  -fx-border-radius: 8;
+  -fx-background-radius: 8;
+  -fx-padding: 12;
+  -fx-spacing: 8;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 14, 0, 0, 2);
+}
+
+.turno-item:hover {
+  -fx-border-color: rgba(132, 194, 255, 0.45);
+  -fx-border-width: 1;
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.28), 18, 0, 0, 3);
+}
+
+.turno-data {
+  -fx-text-fill: #7ec3ff;
+  -fx-font-weight: bold;
+  -fx-font-size: 14;
+}
+
+.turno-tipo {
+  -fx-text-fill: #c7d3e2;
+  -fx-font-size: 13;
+}
+
+.turno-loading {
+  -fx-text-fill: #9fb0c4;
+  -fx-font-style: italic;
+  -fx-font-size: 13;
+}
+
+/* ===== BUTTONS - Moderni & Interattivi ===== */
+.button {
+  -fx-background-color: linear-gradient(to bottom right, #4ea4ff, #3f8ce0);
+  -fx-text-fill: #f7fbff;
+  -fx-font-weight: bold;
+  -fx-font-size: 12;
+  -fx-padding: 10 25 10 25;
+  -fx-border-radius: 8;
+  -fx-background-radius: 8;
+  -fx-cursor: hand;
+  -fx-effect: dropshadow(gaussian, rgba(78, 164, 255, 0.25), 14, 0, 0, 3);
+}
+
+.button:hover {
+  -fx-background-color: linear-gradient(to bottom right, #5caeff, #4a97ea);
+  -fx-effect: dropshadow(gaussian, rgba(78, 164, 255, 0.35), 16, 0, 0, 4);
+}
+
+.button:pressed {
+  -fx-background-color: linear-gradient(to bottom right, #3f8ce0, #357ecf);
+  -fx-effect: dropshadow(gaussian, rgba(63, 140, 224, 0.35), 14, 0, 0, 3);
+}
+
+.button:focused {
+  -fx-border-color: #8ec7ff;
+  -fx-border-width: 1;
+}
+
+/* ===== DIALOG & POPUP - Moderni ===== */
+.dialog-pane {
+  -fx-background-color: linear-gradient(to bottom, #1a2a4a, #0f1f3a);
+  -fx-border-color: #00ffc8;
+  -fx-border-width: 2;
+  -fx-border-radius: 15;
+  -fx-effect: dropshadow(gaussian, rgba(0, 255, 200, 0.4), 30, 0, 0, 8);
+}
+
+.dialog-pane .header-panel {
+  -fx-background-color: linear-gradient(135deg, #00ffc8, #00d4d4);
+  -fx-padding: 15;
+  -fx-border-radius: 13 13 0 0;
+  -fx-background-radius: 13 13 0 0;
+}
+
+.dialog-pane .header-panel .label {
+  -fx-text-fill: #0a0e27;
+  -fx-font-size: 14;
+  -fx-font-weight: bold;
+}
+
+.dialog-pane .content {
+  -fx-padding: 20;
+  -fx-text-fill: #b0b0b0;
+}
+
+.dialog-pane .button-bar {
+  -fx-padding: 15;
+  -fx-spacing: 10;
+}
+
+/* ===== LABELS & TEXT ===== */
+.label {
+  -fx-text-fill: #d2deeb;
+  -fx-font-size: 13;
+}
+
+.label-title {
+  -fx-text-fill: #f2f8ff;
+  -fx-font-size: 14;
+  -fx-font-weight: bold;
+}
+
+.label-subtitle {
+  -fx-text-fill: #9fb0c4;
+  -fx-font-size: 11;
+  -fx-font-style: italic;
+}
+
+.label-error {
+  -fx-text-fill: #ff3366;
+  -fx-font-weight: bold;
+}
+
+.label-success {
+  -fx-text-fill: #00ff88;
+  -fx-font-weight: bold;
+}
+
+.label-warning {
+  -fx-text-fill: #ffaa00;
+  -fx-font-weight: bold;
+}
+
+/* ===== TEXT FIELDS ===== */
+.text-field {
+  -fx-background-color: rgba(19, 31, 47, 0.9);
+  -fx-border-color: rgba(123, 174, 228, 0.35);
+  -fx-border-width: 1;
+  -fx-border-radius: 6;
+  -fx-padding: 10;
+  -fx-text-fill: #e6f1ff;
+  -fx-font-size: 12;
+}
+
+.text-field:focused {
+  -fx-border-color: #7ec3ff;
+  -fx-effect: dropshadow(gaussian, rgba(126, 195, 255, 0.25), 12, 0, 0, 3);
+}
+
+/* ===== COMBO BOX ===== */
+.combo-box {
+  -fx-background-color: rgba(19, 31, 47, 0.9);
+  -fx-border-color: rgba(123, 174, 228, 0.35);
+  -fx-border-width: 1;
+  -fx-border-radius: 6;
+  -fx-padding: 8;
+}
+
+.combo-box:focused {
+  -fx-border-color: #7ec3ff;
+}
+
+.combo-box-popup .list-view {
+  -fx-background-color: #162233;
+  -fx-border-color: #7ec3ff;
+}
+
+.combo-box-popup .list-view .list-cell {
+  -fx-text-fill: #d2deeb;
+  -fx-padding: 8;
+}
+
+.combo-box-popup .list-view .list-cell:filled:selected {
+  -fx-background-color: linear-gradient(to bottom right, #4ea4ff, #3f8ce0);
+  -fx-text-fill: #f7fbff;
+}
+
+/* ===== TABLE VIEW ===== */
+.table-view {
+  -fx-background-color: rgba(35, 52, 74, 0.9);
+  -fx-border-color: rgba(123, 174, 228, 0.3);
+  -fx-border-width: 1;
+}
+
+.table-view .column-header {
+  -fx-background-color: linear-gradient(to right, #4ea4ff, #3f8ce0);
+  -fx-text-fill: #f7fbff;
+  -fx-font-weight: bold;
+}
+
+.table-view .table-row-cell {
+  -fx-background-color: rgba(35, 52, 74, 0.9);
+  -fx-text-fill: #d2deeb;
+}
+
+.table-view .table-row-cell:selected {
+  -fx-background-color: rgba(78, 164, 255, 0.38);
+  -fx-text-fill: #f7fbff;
+}
+
+.table-view .table-row-cell:hover {
+  -fx-background-color: rgba(67, 94, 126, 0.9);
+  -fx-border-color: rgba(132, 194, 255, 0.45);
+}
+
+/* JavaFX CSS does not support @keyframes; transitions are controller-driven */

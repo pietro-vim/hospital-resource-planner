@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.caporeparto.RichiesteScambioController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Richiesta Scambio Turno" styleClass="section-title"/>
+
+    <GridPane hgap="10" vgap="8">
+        <Label text="Operatore 1:"      GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="operatore1Combo" promptText="Seleziona operatore"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="250"/>
+
+        <Label text="Turno 1:"          GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="turno1Combo" promptText="Seleziona turno"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="250"/>
+
+        <Label text="Operatore 2:"      GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="operatore2Combo" promptText="Seleziona operatore"
+                  GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="250"/>
+
+        <Label text="Turno 2:"          GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="turno2Combo" promptText="Seleziona turno"
+                  GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="250"/>
+
+        <Label text="Note:"             GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <TextArea fx:id="noteArea" prefRowCount="3" prefWidth="300"
+                  GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+        <Button text="Invia richiesta" onAction="#handleInvia" styleClass="primary-button"
+                GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+    </GridPane>
+
+    <Label text="Storico richieste scambio" styleClass="subsection-title"/>
+    <TableView fx:id="storicoTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colOperatore1" text="Operatore 1"   prefWidth="180"/>
+            <TableColumn fx:id="colTurno1"     text="Turno 1"       prefWidth="180"/>
+            <TableColumn fx:id="colOperatore2" text="Operatore 2"   prefWidth="180"/>
+            <TableColumn fx:id="colTurno2"     text="Turno 2"       prefWidth="180"/>
+            <TableColumn fx:id="colDescrizione" text="Descrizione"  prefWidth="220"/>
+            <TableColumn fx:id="colStato"      text="Stato"        prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

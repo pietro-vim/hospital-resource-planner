@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Use Case: Visualizzare il proprio piano turni
+    Controller: it.unipmn.hrp.controller.personale.VisualizzaTurniController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.personale.VisualizzaTurniController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="I Miei Turni" styleClass="section-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Dal:"/>
+        <DatePicker fx:id="dataInizioPicker"/>
+        <Label text="Al:"/>
+        <DatePicker fx:id="dataFinePicker"/>
+        <Button text="Carica" onAction="#handleCarica" styleClass="primary-button"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Esporta CSV" onAction="#handleEsportaCSV"/>
+        <Button text="Stampa PDF" onAction="#handleStampaPDF"/>
+    </HBox>
+
+    <TableView fx:id="turniTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colData"    text="Data"    prefWidth="120"/>
+            <TableColumn fx:id="colTurno"   text="Turno"   prefWidth="120"/>
+            <TableColumn fx:id="colReparto" text="Reparto" prefWidth="180"/>
+            <TableColumn fx:id="colOre"     text="Ore"     prefWidth="80"/>
+        </columns>
+    </TableView>
+</VBox>

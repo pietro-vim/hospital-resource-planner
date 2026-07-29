@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!--
+    Home Dashboard per Amministratore HR
+    Mostra statistiche generali, KPI, e status sistema.
+    Controller: it.unipmn.hrp.controller.HRHomeDashboardController
+-->
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="it.unipmn.hrp.controller.HRHomeDashboardController"
+            stylesheets="@../../css/dashboard.css">
+
+    <!-- ===== AREA CONTENUTO SCROLLABILE ===== -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-fit-to-width: true">
+            <VBox styleClass="dashboard-container" spacing="20">
+                <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+
+                <!-- ===== SEZIONE 1: KPI GENERALI ===== -->
+                <VBox styleClass="dashboard-section">
+                    <Label text="KPI Generali" styleClass="section-title"/>
+                    <GridPane hgap="20" vgap="20">
+                        <columnConstraints>
+                            <javafx.scene.layout.ColumnConstraints percentWidth="25.0"/>
+                            <javafx.scene.layout.ColumnConstraints percentWidth="25.0"/>
+                            <javafx.scene.layout.ColumnConstraints percentWidth="25.0"/>
+                            <javafx.scene.layout.ColumnConstraints percentWidth="25.0"/>
+                        </columnConstraints>
+
+                        <!-- Card 1: Totale Operatori -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Totale Operatori" styleClass="stat-title"/>
+                            <Label fx:id="totaleOperatoriLabel" text="0" styleClass="stat-value"/>
+                        </VBox>
+
+                        <!-- Card 2: Totale Reparti -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Totale Reparti" styleClass="stat-title"/>
+                            <Label fx:id="totaleRepartiLabel" text="0" styleClass="stat-value"/>
+                        </VBox>
+
+                        <!-- Card 3: Turni Mese -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Label text="Turni Assegnati" styleClass="stat-title"/>
+                            <Label fx:id="turniTotaliMeseLabel" text="0" styleClass="stat-value"/>
+                            <Label text="questo mese" styleClass="stat-percent"/>
+                        </VBox>
+
+                        <!-- Card 4: Richieste Totali -->
+                        <VBox styleClass="stat-card" style="-fx-border-color: #7ec3ff; -fx-border-width: 2;" GridPane.columnIndex="3" GridPane.rowIndex="0">
+                            <Label text="Richieste in Sospeso" styleClass="stat-title"/>
+                            <Label fx:id="richiesteTotaliLabel" text="0" styleClass="stat-value"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <!-- ===== SEZIONE 3: GRAFICI STATISTICHE ===== -->
+                <VBox styleClass="dashboard-section" spacing="15">
+                    <Label text="Turni per Reparto" styleClass="section-title"/>
+                    <HBox spacing="20">
+                        <PieChart fx:id="turniStatisticheChart" minHeight="300" HBox.hgrow="ALWAYS" styleClass="pie-chart"/>
+                    </HBox>
+                </VBox>
+
+                <!-- ===== SEZIONE 4: GRAFICO FERIE E PERMESSI ===== -->
+                <VBox styleClass="dashboard-section" spacing="15">
+                    <Label text="Richieste Approvate" styleClass="section-title"/>
+                    <HBox spacing="20">
+                        <PieChart fx:id="richiesteFeriPermessiChart" minHeight="300" HBox.hgrow="ALWAYS" styleClass="pie-chart"/>
+                    </HBox>
+                </VBox>
+
+                <!-- ===== SEZIONE 5: GESTIONE FERIE ===== -->
+                <VBox styleClass="dashboard-section">
+                    <Label text="Riepilogo Gestione Ferie e Permessi" styleClass="section-title"/>
+                    <GridPane hgap="20" vgap="20">
+                        <columnConstraints>
+                            <javafx.scene.layout.ColumnConstraints percentWidth="33.33"/>
+                            <javafx.scene.layout.ColumnConstraints percentWidth="33.33"/>
+                            <javafx.scene.layout.ColumnConstraints percentWidth="33.33"/>
+                        </columnConstraints>
+
+                        <!-- Card 1: Ferie Approvate -->
+                        <VBox styleClass="stat-card" style="-fx-border-top-color: #7ad66f; -fx-border-top-width: 3;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Ferie Approvate" styleClass="stat-title"/>
+                            <Label fx:id="ferieApprovateLabel" text="0" styleClass="stat-value"/>
+                            <Label text="questo anno" styleClass="stat-percent"/>
+                        </VBox>
+
+                        <!-- Card 2: Permessi Approvati -->
+                        <VBox styleClass="stat-card" style="-fx-border-top-color: #58d1c9; -fx-border-top-width: 3;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Permessi Approvati" styleClass="stat-title"/>
+                            <Label fx:id="permessiApprovatiLabel" text="0" styleClass="stat-value"/>
+                            <Label text="questo anno" styleClass="stat-percent"/>
+                        </VBox>
+
+                        <!-- Card 3: Scambi Approvati -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Label text="Scambi Approvati" styleClass="stat-title"/>
+                            <Label fx:id="scambiApprovatiLabel" text="0" styleClass="stat-value"/>
+                            <Label text="questo anno" styleClass="stat-percent"/>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+
+                <!-- ===== SEZIONE 6: AZIONI RECENTI ===== -->
+                <VBox styleClass="dashboard-section">
+                    <Label text="Ultimi Accessi" styleClass="section-title"/>
+                    <VBox fx:id="ultimimiAccessiContainer" styleClass="turni-list">
+                        <Label text="Caricamento dati..." styleClass="turni-loading"/>
+                    </VBox>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

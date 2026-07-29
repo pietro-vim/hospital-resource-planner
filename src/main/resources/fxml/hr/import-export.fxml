@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Import/Export: CSV operatori e certificazioni (solo HR).
+    Controller: it.unipmn.hrp.controller.hr.ImportExportController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.hr.ImportExportController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Import / Export" styleClass="section-title"/>
+
+    <!-- ═══ OPERATORI ═══════════════════════════════════════════════════════ -->
+    <Label text="Operatori — Export CSV" styleClass="subsection-title"/>
+    <HBox spacing="10">
+        <Button text="Esporta CSV Operatori" onAction="#handleEsportaCsvOperatori"/>
+    </HBox>
+
+    <Separator/>
+
+    <Label text="Operatori — Import CSV" styleClass="subsection-title"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="csvFileField" promptText="Percorso file CSV operatori" prefWidth="350" editable="false"/>
+        <Button text="Sfoglia..." onAction="#handleSfoglia"/>
+        <Button text="Importa" onAction="#handleImportaCsv" styleClass="primary-button"/>
+    </HBox>
+    <TableView fx:id="csvPreviewTable" prefHeight="180">
+        <columns>
+            <TableColumn fx:id="colCsvNome"      text="Nome"       prefWidth="130"/>
+            <TableColumn fx:id="colCsvCognome"   text="Cognome"    prefWidth="130"/>
+            <TableColumn fx:id="colCsvCf"        text="Cod. Fisc." prefWidth="140"/>
+            <TableColumn fx:id="colCsvEmail"     text="Email"      prefWidth="180"/>
+            <TableColumn fx:id="colCsvReparto"   text="Reparto"    prefWidth="130"/>
+        </columns>
+    </TableView>
+
+    <Separator/>
+
+    <!-- ═══ CERTIFICAZIONI ══════════════════════════════════════════════════ -->
+    <Label text="Certificazioni — Export CSV / PDF" styleClass="subsection-title"/>
+    <HBox spacing="10">
+        <Button text="Esporta CSV Certificazioni"  onAction="#handleEsportaCsvCertificazioni"/>
+        <Button text="Esporta PDF Certificazioni"  onAction="#handleEsportaPdfCertificazioni"/>
+    </HBox>
+
+    <Separator/>
+
+    <Label text="Certificazioni — Import CSV" styleClass="subsection-title"/>
+    <Label text="Formato atteso: Matricola, Tipo, DataRilascio (YYYY-MM-DD), DataScadenza, Ente"
+           styleClass="hint-label"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="csvCertFileField" promptText="Percorso file CSV certificazioni" prefWidth="350" editable="false"/>
+        <Button text="Sfoglia..."   onAction="#handleSfogliaCert"/>
+        <Button text="Importa"      onAction="#handleImportaCsvCert" styleClass="primary-button"/>
+    </HBox>
+    <TableView fx:id="csvCertPreviewTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCertMatricola" text="Matricola" prefWidth="110"/>
+            <TableColumn fx:id="colCertTipo"      text="Tipo"      prefWidth="110"/>
+            <TableColumn fx:id="colCertRilascio"  text="Rilascio"  prefWidth="100"/>
+            <TableColumn fx:id="colCertScadenza"  text="Scadenza"  prefWidth="100"/>
+            <TableColumn fx:id="colCertEnte"      text="Ente"      prefWidth="140"/>
+            <TableColumn fx:id="colCertErrore"    text="Esito"     prefWidth="160"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="statusLabel" styleClass="info-label"/>
+</VBox>

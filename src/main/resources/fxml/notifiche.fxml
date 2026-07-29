@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Notifiche in-app per tutti i ruoli.
+    Controller: it.unipmn.hrp.controller.NotificheController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.NotificheController"
+      spacing="10" stylesheets="@../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Notifiche" styleClass="section-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label fx:id="badgeNonLette" styleClass="badge"/>
+        <Button text="Segna tutte lette" onAction="#handleSegnaLetteTutte"/>
+        <Button text="Aggiorna"          onAction="#handleAggiorna"/>
+    </HBox>
+
+    <TableView fx:id="notificheTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colTipo"      text="Tipo"      prefWidth="150"/>
+            <TableColumn fx:id="colTitolo"    text="Titolo"    prefWidth="220"/>
+            <TableColumn fx:id="colMessaggio" text="Messaggio" prefWidth="350"/>
+            <TableColumn fx:id="colData"      text="Data/Ora"  prefWidth="160"/>
+            <TableColumn fx:id="colLetta"     text="Letta"     prefWidth="60"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Segna letta" onAction="#handleSegnaLetta" styleClass="primary-button"/>
+        <Button text="Elimina"     onAction="#handleElimina"    styleClass="danger-button"/>
+    </HBox>
+</VBox>

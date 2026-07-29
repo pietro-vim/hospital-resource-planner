@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Use Case: Visualizzare statistiche ore lavorate personali
+    Controller: it.unipmn.hrp.controller.personale.StatistichePersonaliController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.personale.StatistichePersonaliController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Le Mie Statistiche" styleClass="section-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Dal:"/>
+        <DatePicker fx:id="dataInizioPicker"/>
+        <Label text="Al:"/>
+        <DatePicker fx:id="dataFinePicker"/>
+        <Button text="Calcola" onAction="#handleCalcola" styleClass="primary-button"/>
+    </HBox>
+
+    <Label fx:id="oreTotaliLabel" styleClass="stat-label" text="Ore totali: —"/>
+
+    <Label text="Distribuzione per tipo turno" styleClass="subsection-title"/>
+    <GridPane hgap="6" vgap="0">
+        <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="25"/>
+        </columnConstraints>
+        <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="Mattino" styleClass="stat-card-header"/>
+            <Label fx:id="labelMattino" text="—" styleClass="stat-card-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="Pomeriggio" styleClass="stat-card-header"/>
+            <Label fx:id="labelPomeriggio" text="—" styleClass="stat-card-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="2" GridPane.rowIndex="0">
+            <Label text="Notte" styleClass="stat-card-header"/>
+            <Label fx:id="labelNotte" text="—" styleClass="stat-card-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" alignment="CENTER" GridPane.columnIndex="3" GridPane.rowIndex="0">
+            <Label text="Riposo" styleClass="stat-card-header"/>
+            <Label fx:id="labelRiposo" text="—" styleClass="stat-card-value"/>
+        </VBox>
+    </GridPane>
+
+    <Label text="Ore lavorate per reparto" styleClass="subsection-title"/>
+    <TableView fx:id="oreRepartoTable" VBox.vgrow="ALWAYS" maxHeight="160">
+        <columns>
+            <TableColumn fx:id="colReparto"    text="Reparto"       prefWidth="220"/>
+            <TableColumn fx:id="colOreReparto" text="Ore lavorate"  prefWidth="120"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Esporta CSV" onAction="#handleEsportaCSV"/>
+        <Button text="Esporta PDF" onAction="#handleEsportaPDF" styleClass="primary-button"/>
+    </HBox>
+</VBox>

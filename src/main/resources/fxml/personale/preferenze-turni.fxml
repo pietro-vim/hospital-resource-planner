@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Preferenze turni personali (Personale Sanitario).
+    Controller: it.unipmn.hrp.controller.personale.PreferenzeTurniController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.personale.PreferenzeTurniController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Preferenze Turni Personali" styleClass="section-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Giorno:"/>
+        <ComboBox fx:id="giornoCombo" promptText="Giorno settimana" prefWidth="160"/>
+        <Label text="Tipo Turno:"/>
+        <ComboBox fx:id="tipoTurnoCombo" promptText="Tipo turno" prefWidth="140"/>
+        <Label text="Priorità (1-5):"/>
+        <Spinner fx:id="pesoSpinner" min="1" max="5" initialValue="1" prefWidth="70"/>
+        <Button text="Aggiungi" onAction="#handleAggiungi" styleClass="primary-button"/>
+    </HBox>
+
+    <TableView fx:id="prefsTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colGiorno"    text="Giorno Settimana" prefWidth="200"/>
+            <TableColumn fx:id="colTipoTurno" text="Tipo Turno"        prefWidth="150"/>
+            <TableColumn fx:id="colPeso"      text="Priorità"          prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Rimuovi Selezionata" onAction="#handleRimuovi" styleClass="danger-button"/>
+        <Button text="Rimuovi Tutte"       onAction="#handleRimuoviTutte"/>
+    </HBox>
+</VBox>

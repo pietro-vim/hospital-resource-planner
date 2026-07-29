@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Use Case: Assegnare turno manualmente / Visualizzare piano turni reparto
+    Controller: it.unipmn.hrp.controller.caporeparto.PianificazioneTurniController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.caporeparto.PianificazioneTurniController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Pianificazione Turni" styleClass="section-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Settimana dal:"/>
+        <DatePicker fx:id="dataInizioPicker"/>
+        <Label text="al:"/>
+        <DatePicker fx:id="dataFinePicker"/>
+        <HBox HBox.hgrow="ALWAYS"/>
+        <Button text="Carica piano" onAction="#handleCaricaPiano" styleClass="primary-button"/>
+        <Button text="Verifica Piano CCNL" onAction="#handleVerificaPiano" styleClass="primary-button"/>
+    </HBox>
+
+    <TableView fx:id="turniTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colData"      text="Data"      prefWidth="120"/>
+            <TableColumn fx:id="colTurno"     text="Turno"     prefWidth="120"/>
+            <TableColumn fx:id="colOperatore" text="Operatore" prefWidth="200"/>
+            <TableColumn fx:id="colPreferenze" text="Preferenze" prefWidth="320"/>
+            <TableColumn fx:id="colOre"       text="Ore"       prefWidth="80"/>
+            <TableColumn fx:id="colConferm"   text="Confermato" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Assegna turno" onAction="#handleAssegna" styleClass="primary-button"/>
+        <Button text="Rimuovi turno" onAction="#handleRimuovi" styleClass="danger-button"/>
+        <Button text="Cancella Piano" onAction="#handleCancellaPiano" styleClass="danger-button"/>
+        <Button text="Esporta CSV" onAction="#handleEsportaCSV" styleClass="primary-button"/>
+        <Button text="Esporta PDF" onAction="#handleEsportaPDF" styleClass="primary-button"/>
+        <Button text="Importa CSV" onAction="#handleImportaCsv" styleClass="primary-button"/>
+    </HBox>
+
+    <Label text="Risultato verifica conformità CCNL:" styleClass="section-subtitle"/>
+    <TextArea fx:id="violazioniArea" editable="false" wrapText="true" prefRowCount="6"
+              promptText="Seleziona data fine e premi 'Verifica Piano CCNL' per analizzare…"/>
+</VBox>

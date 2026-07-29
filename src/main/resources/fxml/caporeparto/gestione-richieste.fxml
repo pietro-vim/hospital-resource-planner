@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Use Cases: Approvare/Rifiutare richieste ferie, Approvare scambio turno
+    Controller: it.unipmn.hrp.controller.caporeparto.GestioneRichiesteController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.caporeparto.GestioneRichiesteController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Gestione Richieste" styleClass="section-title"/>
+
+    <Button text="Aggiorna lista" onAction="#handleAggiorna"/>
+
+    <TableView fx:id="richiesteTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"          text="ID"           prefWidth="60"/>
+            <TableColumn fx:id="colRichiedente" text="Richiedente"   prefWidth="180"/>
+            <TableColumn fx:id="colDestinatario" text="Destinatario" prefWidth="180"/>
+            <TableColumn fx:id="colTipo"        text="Tipo"         prefWidth="100"/>
+            <TableColumn fx:id="colPeriodo"     text="Periodo"      prefWidth="200"/>
+            <TableColumn fx:id="colDescrizione" text="Descrizione"   prefWidth="220"/>
+            <TableColumn fx:id="colStato"       text="Stato"        prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Approva"  onAction="#handleApprova" styleClass="primary-button"/>
+        <Button text="Rifiuta"  onAction="#handleRifiuta" styleClass="danger-button"/>
+        <TextField fx:id="motivazioneField" promptText="Motivazione rifiuto..." HBox.hgrow="ALWAYS"/>
+    </HBox>
+</VBox>

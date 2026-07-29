@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Audit Trail - Cronologia attività per compliance (solo HR).
+    Controller: it.unipmn.hrp.controller.hr.AuditLogController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.hr.AuditLogController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Audit Trail - Log Attività" styleClass="section-title"/>
+
+    <!-- Riga 1: filtro per periodo -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Dal:"/>
+        <DatePicker fx:id="dalPicker" promptText="Data inizio"/>
+        <Label text="Al:"/>
+        <DatePicker fx:id="alPicker"  promptText="Data fine"/>
+        <Button text="Cerca per periodo" onAction="#handleCerca" styleClass="primary-button"/>
+        <Button text="Ultime 100"        onAction="#handleUltime"/>
+        <Button text="Reset filtri"      onAction="#handleReset"/>
+    </HBox>
+
+    <!-- Riga 2: filtro per utente e tipo azione -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Utente:"/>
+        <TextField fx:id="cercaUtenteField" promptText="Cerca per nome utente..." prefWidth="200"/>
+        <Label text="Tipo azione:"/>
+        <ComboBox fx:id="tipoCombo" promptText="Tutti i tipi" prefWidth="160"/>
+        <Label fx:id="countLabel" styleClass="hint-label"/>
+    </HBox>
+
+    <TableView fx:id="auditTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colTimestamp"   text="Data/Ora"     prefWidth="160"/>
+            <TableColumn fx:id="colUtente"      text="Utente"       prefWidth="120"/>
+            <TableColumn fx:id="colAzione"      text="Azione"       prefWidth="110"/>
+            <TableColumn fx:id="colEntita"      text="Entità"       prefWidth="110"/>
+            <TableColumn fx:id="colDescrizione" text="Descrizione"  prefWidth="300"/>
+            <TableColumn fx:id="colVecchio"     text="Valore Prec." prefWidth="130"/>
+            <TableColumn fx:id="colNuovo"       text="Valore Nuovo" prefWidth="130"/>
+        </columns>
+    </TableView>
+</VBox>

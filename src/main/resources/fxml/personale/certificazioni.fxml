@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    Use Case: Visualizzare, esportare e importare le proprie certificazioni
+    Controller: it.unipmn.hrp.controller.personale.CertificazioniPersonaliController
+-->
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="it.unipmn.hrp.controller.personale.CertificazioniPersonaliController"
+      spacing="10" stylesheets="@../../css/style.css">
+
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <Label text="Le Mie Certificazioni" styleClass="section-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Aggiorna"      onAction="#handleAggiorna"/>
+        <Separator orientation="VERTICAL"/>
+        <Button text="Esporta CSV"   onAction="#handleEsportaCsv"/>
+        <Button text="Esporta PDF"   onAction="#handleEsportaPdf"/>
+        <Button text="Importa CSV..." onAction="#handleImportaCsv" styleClass="primary-button"/>
+    </HBox>
+
+    <Label text="Import: il file deve contenere solo le proprie certificazioni (Tipo, DataRilascio, DataScadenza, Ente)."
+           styleClass="hint-label"/>
+
+    <TableView fx:id="certificazioniTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colTipo"      text="Tipo"        prefWidth="180"/>
+            <TableColumn fx:id="colRilascio"  text="Rilasciata"  prefWidth="120"/>
+            <TableColumn fx:id="colScadenza"  text="Scade il"    prefWidth="120"/>
+            <TableColumn fx:id="colEnte"      text="Ente"        prefWidth="180"/>
+            <TableColumn fx:id="colValida"    text="Valida"      prefWidth="80"/>
+        </columns>
+    </TableView>
+</VBox>
